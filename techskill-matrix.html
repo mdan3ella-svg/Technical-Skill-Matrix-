@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSkill Matrix — Technology · Skills · Jobs · Software · Industry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --paper:#F5F6F2;
+  --paper-alt:#EBEDE5;
+  --panel:#FFFFFF;
+  --ink:#12203D;
+  --ink-soft:#48566F;
+  --ink-faint:#7C879C;
+  --line:#C9D0DC;
+  --line-strong:#9AA6BB;
+  --blue:#2B5FE8;
+  --blue-deep:#173D8C;
+  --blue-tint:#E7EDFC;
+  --amber:#B9791A;
+  --amber-tint:#FBF0DC;
+  --teal:#0F7A72;
+  --teal-tint:#E1F4F1;
+  --red:#B23A28;
+  --red-tint:#FBE7E2;
+  --purple:#5B3FBF;
+  --purple-tint:#EEE9FB;
+  --green:#276B45;
+  --green-tint:#E4F2E9;
+  --grey-tint:#EDEEEA;
+  --radius:2px;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --shadow:0 1px 0 rgba(18,32,61,.06);
+  --dur:180ms;
+}
+html.dark{
+  --paper:#0D1420;
+  --paper-alt:#121A29;
+  --panel:#161F30;
+  --ink:#E9EDF6;
+  --ink-soft:#AAB6CB;
+  --ink-faint:#7686A3;
+  --line:#2B3650;
+  --line-strong:#3C4A6B;
+  --blue:#6E96FF;
+  --blue-deep:#9DB6FF;
+  --blue-tint:#152142;
+  --amber:#E3A94A;
+  --amber-tint:#2C2311;
+  --teal:#4FC2B7;
+  --teal-tint:#0F2925;
+  --red:#E37361;
+  --red-tint:#2C1613;
+  --purple:#A48CE8;
+  --purple-tint:#211A3A;
+  --green:#6FBF8F;
+  --green-tint:#132A1D;
+  --grey-tint:#182131;
+}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-body); font-size:15px; line-height:1.5;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:36px 36px;
+  background-attachment:fixed;
+  background-color:var(--paper);
+}
+html.dark body{ background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); }
+
+.skip-link{position:absolute; left:-999px; top:0; background:var(--blue); color:#fff; padding:.6em 1em; z-index:999;}
+.skip-link:focus{left:8px; top:8px;}
+
+a{color:var(--blue-deep);}
+:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+
+/* ============ TICK-MARK CARD MOTIF ============ */
+.tick{position:relative; background:var(--panel); border:1px solid var(--line);}
+.tick::before,.tick::after{content:"";position:absolute; width:9px; height:9px; pointer-events:none;}
+.tick::before{top:-1px; left:-1px; border-top:2px solid var(--blue); border-left:2px solid var(--blue);}
+.tick::after{bottom:-1px; right:-1px; border-bottom:2px solid var(--blue); border-right:2px solid var(--blue);}
+.tick.amber::before,.tick.amber::after{border-color:var(--amber);}
+.tick.teal::before,.tick.teal::after{border-color:var(--teal);}
+.tick.purple::before,.tick.purple::after{border-color:var(--purple);}
+.tick.red::before,.tick.red::after{border-color:var(--red);}
+
+/* ============ HEADER ============ */
+header.top{
+  position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:1280px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+.brand{display:flex; align-items:baseline; gap:10px; margin-right:auto;}
+.brand .mark{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; color:var(--blue);
+  border:1px solid var(--blue); padding:2px 6px;
+}
+.brand h1{font-family:var(--font-display); font-size:19px; margin:0; letter-spacing:.01em; font-weight:700;}
+.brand .tag{font-size:11px; color:var(--ink-faint); font-family:var(--font-mono); display:none;}
+@media(min-width:760px){ .brand .tag{display:inline;} }
+
+nav.mainnav{display:flex; gap:2px; flex-wrap:wrap;}
+nav.mainnav button{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.04em; text-transform:uppercase;
+  background:none; border:1px solid transparent; color:var(--ink-soft); padding:7px 10px; cursor:pointer;
+  border-radius:var(--radius);
+}
+nav.mainnav button:hover{color:var(--ink); border-color:var(--line);}
+nav.mainnav button[aria-current="page"]{color:var(--blue-deep); border-color:var(--blue); background:var(--blue-tint);}
+
+.iconbtn{background:none; border:1px solid var(--line); color:var(--ink-soft); width:32px; height:32px; cursor:pointer; border-radius:var(--radius); display:inline-flex; align-items:center; justify-content:center; font-size:15px;}
+.iconbtn:hover{border-color:var(--line-strong); color:var(--ink);}
+
+.search-wrap{position:relative; width:100%; margin-top:10px;}
+@media(min-width:900px){ .search-wrap{width:340px; margin-top:0;} }
+.search-wrap input{
+  width:100%; padding:9px 12px 9px 32px; border:1px solid var(--line); background:var(--panel); color:var(--ink);
+  font-family:var(--font-mono); font-size:13px; border-radius:var(--radius);
+}
+.search-wrap .sicon{position:absolute; left:10px; top:9px; font-size:13px; color:var(--ink-faint);}
+#searchResults{
+  position:absolute; top:calc(100% + 4px); left:0; right:0; background:var(--panel); border:1px solid var(--line);
+  max-height:360px; overflow:auto; z-index:60; display:none; box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+#searchResults.show{display:block;}
+#searchResults .res{padding:9px 12px; border-bottom:1px solid var(--line); cursor:pointer; font-size:13px;}
+#searchResults .res:hover, #searchResults .res:focus{background:var(--blue-tint);}
+#searchResults .res .k{font-family:var(--font-mono); font-size:10px; color:var(--blue-deep); text-transform:uppercase; letter-spacing:.06em;}
+#searchResults .none{padding:12px; color:var(--ink-faint); font-size:13px;}
+
+/* ============ LAYOUT ============ */
+main{max-width:1280px; margin:0 auto; padding:28px 20px 80px;}
+.view{display:none;}
+.view.active{display:block; animation:fadein .22s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+
+.sheet-label{
+  font-family:var(--font-mono); font-size:11px; color:var(--blue); letter-spacing:.14em; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px; margin-bottom:6px;
+}
+.sheet-label::before{content:""; width:16px; height:1px; background:var(--blue); display:inline-block;}
+h2.view-title{font-family:var(--font-display); font-size:clamp(24px,3.4vw,34px); margin:0 0 6px; font-weight:700;}
+p.view-sub{color:var(--ink-soft); max-width:70ch; margin:0 0 26px; font-size:14.5px;}
+
+/* ============ HERO ============ */
+.hero{padding:38px 0 30px; border-bottom:1px solid var(--line); margin-bottom:34px;}
+.hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:36px; align-items:start;}
+@media(max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+.hero h2{font-family:var(--font-display); font-size:clamp(30px,5vw,50px); line-height:1.03; margin:10px 0 16px; font-weight:700;}
+.hero h2 em{font-style:normal; color:var(--blue);}
+.hero p.lede{font-size:16px; color:var(--ink-soft); max-width:56ch; margin:0 0 20px;}
+.chain{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.chain b{color:var(--ink); font-weight:600;}
+.chain .arrow{color:var(--blue);}
+.hero-actions{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap;}
+.btn{
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:.03em; text-transform:uppercase; padding:11px 16px;
+  border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; border-radius:var(--radius);
+}
+.btn.ghost{background:none; color:var(--ink); border-color:var(--line-strong);}
+.btn.ghost:hover{border-color:var(--ink);}
+.btn:hover{opacity:.88;}
+
+/* schematic diagram (signature element) */
+.schematic{border:1px solid var(--line); background:var(--panel); padding:18px; position:relative;}
+.schematic .cap{font-family:var(--font-mono); font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px;}
+.snode{
+  border:1px solid var(--line-strong); padding:8px 10px; font-family:var(--font-mono); font-size:11.5px;
+  display:flex; justify-content:space-between; align-items:center; margin:0; background:var(--paper-alt);
+}
+.sconnector{height:20px; margin-left:14px; border-left:1px dashed var(--line-strong); position:relative;}
+.sconnector::after{content:"↓"; position:absolute; left:-7px; top:2px; color:var(--blue); font-size:11px;}
+
+/* ============ GRIDS / CARDS ============ */
+.grid{display:grid; gap:14px;}
+.grid.cols-4{grid-template-columns:repeat(4,1fr);}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:980px){ .grid.cols-4{grid-template-columns:repeat(2,1fr);} .grid.cols-3{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:620px){ .grid.cols-4,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;} }
+
+.card{padding:16px; cursor:pointer; transition:border-color var(--dur), transform var(--dur);}
+.card:hover{border-color:var(--blue); transform:translateY(-2px);}
+.card .eyebrow{font-family:var(--font-mono); font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--blue-deep); margin-bottom:6px;}
+.card h3{font-family:var(--font-display); font-size:17px; margin:0 0 6px; font-weight:600;}
+.card p{margin:0; font-size:13px; color:var(--ink-soft);}
+.card .meta{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;}
+
+.chip{
+  font-family:var(--font-mono); font-size:10.5px; padding:2px 7px; border:1px solid var(--line-strong); color:var(--ink-soft);
+  border-radius:20px; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+}
+.chip.blue{border-color:var(--blue); color:var(--blue-deep); background:var(--blue-tint);}
+.chip.amber{border-color:var(--amber); color:var(--amber); background:var(--amber-tint);}
+.chip.teal{border-color:var(--teal); color:var(--teal); background:var(--teal-tint);}
+.chip.purple{border-color:var(--purple); color:var(--purple); background:var(--purple-tint);}
+.chip.red{border-color:var(--red); color:var(--red); background:var(--red-tint);}
+.chip.green{border-color:var(--green); color:var(--green); background:var(--green-tint);}
+
+/* domain tiles */
+.domain-tile{padding:18px;}
+.domain-tile .n{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint);}
+
+/* filter bar */
+.filterbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; align-items:center;}
+.filterbar select, .filterbar input[type=text]{
+  font-family:var(--font-mono); font-size:12px; padding:8px 10px; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink);
+  border-radius:var(--radius);
+}
+.filterbar .count{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin-left:auto;}
+
+/* ============ DETAIL PANEL (job / software / cert) ============ */
+.detail-backdrop{position:fixed; inset:0; background:rgba(10,15,25,.45); z-index:80; display:none;}
+.detail-backdrop.show{display:block;}
+.detail{
+  position:fixed; top:0; right:0; height:100%; width:min(560px,100%); background:var(--panel); z-index:90;
+  border-left:1px solid var(--line); overflow-y:auto; transform:translateX(100%); transition:transform var(--dur) ease;
+  padding:22px 22px 60px;
+}
+.detail.show{transform:translateX(0);}
+.detail .closebtn{float:right;}
+.detail h3{font-family:var(--font-display); font-size:24px; margin:6px 0 4px; font-weight:700;}
+.detail .subline{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint); margin-bottom:16px;}
+.detail section{margin:18px 0; padding-top:14px; border-top:1px solid var(--line);}
+.detail section h4{
+  font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--blue-deep); margin:0 0 8px;
+}
+.detail ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-soft);}
+.detail ul li{margin-bottom:4px;}
+.detail .twocol{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media(max-width:480px){ .detail{padding:16px;} .detail .twocol{grid-template-columns:1fr;} }
+.ai-box{padding:12px; border:1px solid var(--purple); background:var(--purple-tint); margin-bottom:10px;}
+.ai-box h5{margin:0 0 6px; font-family:var(--font-mono); font-size:10.5px; color:var(--purple); text-transform:uppercase; letter-spacing:.07em;}
+.verify-box{padding:12px; border:1px solid var(--red); background:var(--red-tint);}
+.verify-box h5{margin:0 0 6px; font-family:var(--font-mono); font-size:10.5px; color:var(--red); text-transform:uppercase; letter-spacing:.07em;}
+.related-btn{
+  font-family:var(--font-mono); font-size:11.5px; padding:5px 9px; border:1px solid var(--line-strong); background:none; color:var(--ink);
+  cursor:pointer; margin:3px 4px 0 0; border-radius:var(--radius);
+}
+.related-btn:hover{border-color:var(--blue); color:var(--blue-deep);}
+
+/* ============ TABLES / MATRIX ============ */
+table.matrix{width:100%; border-collapse:collapse; font-size:13px;}
+table.matrix th, table.matrix td{border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top;}
+table.matrix th{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; background:var(--paper-alt); color:var(--ink-soft);}
+table.matrix tbody tr:hover{background:var(--blue-tint);}
+.dot-cell{text-align:center; cursor:pointer;}
+.dot{
+  width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  font-size:10px; font-family:var(--font-mono); border:1.5px solid var(--line-strong); color:var(--ink-faint); background:var(--paper);
+}
+.dot.on{background:var(--green-tint); border-color:var(--green); color:var(--green);}
+.table-scroll{overflow-x:auto; border:1px solid var(--line);}
+.table-scroll table.matrix{border:none;}
+.table-scroll table.matrix th:first-child, .table-scroll table.matrix td:first-child{position:sticky; left:0; background:var(--panel); z-index:2;}
+.table-scroll table.matrix th:first-child{background:var(--paper-alt);}
+
+/* popover for competency criteria */
+.popover{
+  position:absolute; z-index:100; background:var(--panel); border:1px solid var(--blue); padding:12px 14px; width:260px;
+  font-size:12.5px; box-shadow:0 10px 30px rgba(0,0,0,.18); display:none;
+}
+.popover.show{display:block;}
+.popover .badge{font-family:var(--font-mono); font-size:10px; letter-spacing:.07em; color:var(--blue-deep); text-transform:uppercase; margin-bottom:5px; display:block;}
+
+/* ============ FORM PANELS (path generator / gap analyzer) ============ */
+.formpanel{padding:22px; margin-bottom:26px;}
+.formrow{display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end;}
+@media(max-width:700px){ .formrow{grid-template-columns:1fr;} }
+.formrow label{display:block; font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin-bottom:6px;}
+.formrow select{width:100%; padding:10px; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink); font-family:var(--font-body); font-size:13.5px; border-radius:var(--radius);}
+
+.steps{counter-reset:step;}
+.step{display:grid; grid-template-columns:56px 1fr; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step .num{font-family:var(--font-mono); font-size:20px; color:var(--blue); font-weight:600;}
+.step h4{margin:0 0 4px; font-family:var(--font-display); font-size:15.5px;}
+.step p{margin:0; font-size:13px; color:var(--ink-soft);}
+
+.gap-cols{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+@media(max-width:900px){ .gap-cols{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:560px){ .gap-cols{grid-template-columns:1fr;} }
+.gap-col h4{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+.gap-col.p1 h4{border-color:var(--red); color:var(--red);}
+.gap-col.p2 h4{border-color:var(--amber); color:var(--amber);}
+.gap-col.p3 h4{border-color:var(--teal); color:var(--teal);}
+.gap-col.opt h4{border-color:var(--ink-faint); color:var(--ink-faint);}
+.gap-col ul{list-style:none; margin:0; padding:0; font-size:13px;}
+.gap-col li{padding:6px 8px; margin-bottom:6px; background:var(--paper-alt); border-left:2px solid var(--line-strong);}
+
+.readiness{display:flex; align-items:center; gap:16px; margin:16px 0;}
+.readiness .num{font-family:var(--font-display); font-size:44px; font-weight:700; color:var(--blue);}
+.readiness .lbl{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; max-width:26ch;}
+.bar{height:8px; background:var(--paper-alt); border:1px solid var(--line); position:relative; margin:3px 0;}
+.bar > span{position:absolute; left:0; top:0; bottom:0; background:var(--blue);}
+
+/* ============ NOTICE / BANNERS ============ */
+.notice{border:1px solid var(--amber); background:var(--amber-tint); padding:12px 14px; font-size:13px; margin-bottom:18px; display:flex; gap:10px; align-items:flex-start;}
+.notice.red{border-color:var(--red); background:var(--red-tint);}
+.notice .ic{font-family:var(--font-mono); font-weight:700;}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line); margin-top:60px; padding:36px 20px 60px;}
+.footer-inner{max-width:1280px; margin:0 auto;}
+.closing{font-family:var(--font-display); font-size:clamp(18px,2.6vw,26px); line-height:1.35; margin:0 0 20px; font-weight:600;}
+.closing .line{display:block;}
+.closing .line.dim{color:var(--ink-faint); font-size:.7em; font-weight:400; margin-top:10px;}
+footer .fine{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); max-width:64ch;}
+
+/* competency ladder */
+.ladder{display:flex; flex-direction:column; gap:0;}
+.rung{display:grid; grid-template-columns:40px 100px 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); align-items:center;}
+.rung .lv{font-family:var(--font-mono); color:var(--blue); font-weight:600;}
+.rung .badge{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;}
+.rung p{margin:0; font-size:13px; color:var(--ink-soft);}
+@media(max-width:600px){ .rung{grid-template-columns:32px 1fr; grid-template-rows:auto auto;} .rung p{grid-column:1/-1;} }
+
+/* print */
+@media print{
+  header.top, .hero-actions, .filterbar, .detail-backdrop, footer .btn, nav.mainnav, .search-wrap{display:none !important;}
+  body{background:#fff;}
+  .view{display:block !important;}
+}
+.visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="mark">TSM</span>
+      <h1>TechSkill Matrix</h1>
+      <span class="tag">Technology · Skills · Jobs · Software · Industry</span>
+    </div>
+    <div class="search-wrap">
+      <span class="sicon" aria-hidden="true">⌕</span>
+      <label for="globalSearch" class="visually-hidden">Search careers, skills, software, technologies, certifications</label>
+      <input type="text" id="globalSearch" placeholder="Search “Revit”, “Python”, “Cloud Engineer”, “IFC”…" autocomplete="off">
+      <div id="searchResults" role="listbox" aria-label="Search results"></div>
+    </div>
+    <nav class="mainnav" aria-label="Primary">
+      <button data-view="home" aria-current="page">Home</button>
+      <button data-view="careers">Careers</button>
+      <button data-view="skills">Skills</button>
+      <button data-view="software">Software</button>
+      <button data-view="certs">Certs</button>
+      <button data-view="interop">Interop</button>
+      <button data-view="path">Learning Path</button>
+      <button data-view="gap">Skills Gap</button>
+      <button data-view="crossover">Crossover</button>
+    </nav>
+    <button class="iconbtn" id="themeToggle" title="Toggle dark / light mode" aria-label="Toggle dark or light mode">◐</button>
+    <button class="iconbtn" id="printBtn" title="Print this view" aria-label="Print this view">⎙</button>
+  </div>
+</header>
+
+<main id="mainContent">
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home" aria-labelledby="homeTitle">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="sheet-label">Living Reference System · 2026</span>
+          <h2 id="homeTitle">Map the technology.<br>Build <em>the skill.</em><br>Prove the capability.</h2>
+          <p class="lede">A searchable atlas connecting modern technologies to software, skills, certifications, portfolio work and job roles — built to be entered from any direction: a career, a tool, a skill, or an industry.</p>
+          <p class="chain">
+            <b>Learn</b><span class="arrow">→</span><b>Practice</b><span class="arrow">→</span><b>Build</b><span class="arrow">→</span><b>Verify</b><span class="arrow">→</span><b>Document</b><span class="arrow">→</span><b>Demonstrate</b><span class="arrow">→</span><b>Work</b><span class="arrow">→</span><b>Adapt</b>
+          </p>
+          <div class="hero-actions">
+            <button class="btn" data-view="careers">Explore careers</button>
+            <button class="btn ghost" data-view="path">Build a learning path</button>
+            <button class="btn ghost" data-view="gap">Run a skills-gap check</button>
+          </div>
+        </div>
+        <div class="schematic" aria-label="Knowledge graph schematic">
+          <div class="cap">Knowledge graph · how records connect</div>
+          <div class="snode"><span>Job Role</span><span class="chip blue">requires</span></div>
+          <div class="sconnector"></div>
+          <div class="snode"><span>Skills</span><span class="chip">practiced with</span></div>
+          <div class="sconnector"></div>
+          <div class="snode"><span>Software</span><span class="chip">implements</span></div>
+          <div class="sconnector"></div>
+          <div class="snode"><span>Technology</span><span class="chip">supports</span></div>
+          <div class="sconnector"></div>
+          <div class="snode"><span>Industry</span><span class="chip teal">produces</span></div>
+          <div class="sconnector"></div>
+          <div class="snode"><span>Portfolio Project</span><span class="chip green">proves competency</span></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="sheet-label">Sheet 01 · Technology Domains</span>
+    <h2 class="view-title">Enter through any domain</h2>
+    <p class="view-sub">Twenty-one master domains span the technology workforce — from AI and cloud to AEC, robotics and creative technology. Each links onward to skills, software and job roles.</p>
+    <div class="grid cols-4" id="domainGrid"></div>
+
+    <div style="margin-top:46px;">
+      <span class="sheet-label">Sheet 02 · 2026 Priority Skill Stack</span>
+      <h2 class="view-title">What matters most right now</h2>
+      <p class="view-sub">Recent workforce reporting points to AI literacy, cloud and data fluency, cybersecurity awareness and durable human skills as the fastest-rising combination — not any single tool.</p>
+      <div class="grid cols-4" id="priorityStack"></div>
+    </div>
+
+    <div style="margin-top:46px;">
+      <span class="sheet-label">Sheet 03 · Competency Ladder</span>
+      <h2 class="view-title">Seven levels, one path</h2>
+      <p class="view-sub">Every skill and job in this system is measured against the same ladder — from first awareness to strategic leadership. Years of experience are a proxy, not proof; demonstrated, portfolio-backed capability is what the ladder actually measures.</p>
+      <div class="tick" style="padding:6px 18px;">
+        <div class="ladder" id="ladderList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAREERS ============ -->
+  <section class="view" id="view-careers" aria-labelledby="careersTitle">
+    <span class="sheet-label">Sheet 04 · Job-Role Database</span>
+    <h2 class="view-title" id="careersTitle">Career explorer</h2>
+    <p class="view-sub">Every role uses a standardized record: responsibilities, required and recommended software and skills, human skills, the AI-augmentation layer, certifications, portfolio expectations and related jobs.</p>
+    <div class="filterbar">
+      <select id="careerDomainFilter" aria-label="Filter by domain"><option value="">All domains</option></select>
+      <select id="careerLevelFilter" aria-label="Filter by seniority"><option value="">All levels</option></select>
+      <span class="count" id="careerCount"></span>
+    </div>
+    <div class="grid cols-3" id="careerGrid"></div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="view" id="view-skills" aria-labelledby="skillsTitle">
+    <span class="sheet-label">Sheet 05 · Visual Skills Matrix</span>
+    <h2 class="view-title" id="skillsTitle">Skills matrix</h2>
+    <p class="view-sub">Click any filled marker to see what that competency level actually looks like for the skill. Color is always paired with a label — never the only signal.</p>
+    <div class="filterbar">
+      <select id="skillDomainFilter" aria-label="Filter skills by domain"><option value="">All domains</option></select>
+      <span class="count" id="skillCount"></span>
+    </div>
+    <div class="table-scroll">
+      <table class="matrix" id="skillsTable">
+        <thead><tr><th>Skill</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th>Professional</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="popover" id="critPopover" role="dialog" aria-label="Competency criteria"></div>
+  </section>
+
+  <!-- ============ SOFTWARE ============ -->
+  <section class="view" id="view-software" aria-labelledby="softwareTitle">
+    <span class="sheet-label">Sheet 06 · Software Directory</span>
+    <h2 class="view-title" id="softwareTitle">Software matrix</h2>
+    <p class="view-sub">Popularity is not proof of professional competence. Every entry lists what it's actually for, its difficulty curve, its alternatives, and where AI shows up inside the tool itself.</p>
+    <div class="filterbar">
+      <select id="softDomainFilter" aria-label="Filter software by domain"><option value="">All domains</option></select>
+      <input type="text" id="softSearch" placeholder="Filter by name…" aria-label="Filter software by name">
+      <span class="count" id="softCount"></span>
+    </div>
+    <div class="grid cols-3" id="softwareGrid"></div>
+  </section>
+
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section class="view" id="view-certs" aria-labelledby="certsTitle">
+    <span class="sheet-label">Sheet 07 · Certification Matrix</span>
+    <h2 class="view-title" id="certsTitle">Certifications</h2>
+    <div class="notice red"><span class="ic">!</span><span><strong>Certification ≠ experience.</strong> A credential can validate knowledge of a body of material — it does not, by itself, demonstrate professional judgment. Treat it as one input alongside portfolio work and real project history.</span></div>
+    <div class="grid cols-3" id="certGrid"></div>
+  </section>
+
+  <!-- ============ INTEROPERABILITY ============ -->
+  <section class="view" id="view-interop" aria-labelledby="interopTitle">
+    <span class="sheet-label">Sheet 08 · Interoperability Map</span>
+    <h2 class="view-title" id="interopTitle">File → Software → Workflow</h2>
+    <p class="view-sub">Formats carry information between disciplines — and lose some of it in the process. Knowing what a format does <em>not</em> store is as important as knowing what it does.</p>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead><tr><th>Format</th><th>Stores</th><th>Does not store</th><th>Common use</th><th>Conversion risk</th></tr></thead>
+        <tbody id="interopBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ LEARNING PATH ============ -->
+  <section class="view" id="view-path" aria-labelledby="pathTitle">
+    <span class="sheet-label">Sheet 09 · Learning Path Generator</span>
+    <h2 class="view-title" id="pathTitle">I want to become…</h2>
+    <div class="formpanel tick">
+      <div class="formrow">
+        <div>
+          <label for="pathTarget">Target job</label>
+          <select id="pathTarget"></select>
+        </div>
+        <div>
+          <label for="pathTime">Weekly learning time</label>
+          <select id="pathTime">
+            <option>2–4 hours</option>
+            <option selected>5–8 hours</option>
+            <option>9–15 hours</option>
+            <option>Full-time study</option>
+          </select>
+        </div>
+        <button class="btn" id="pathGenerateBtn">Generate path</button>
+      </div>
+    </div>
+    <div id="pathOutput"></div>
+  </section>
+
+  <!-- ============ SKILLS GAP ============ -->
+  <section class="view" id="view-gap" aria-labelledby="gapTitle">
+    <span class="sheet-label">Sheet 10 · Skills-Gap Analyzer</span>
+    <h2 class="view-title" id="gapTitle">Current job → Target job</h2>
+    <div class="formpanel tick">
+      <div class="formrow">
+        <div>
+          <label for="gapCurrent">Current job (optional)</label>
+          <select id="gapCurrent"><option value="">— none / new to the field —</option></select>
+        </div>
+        <div>
+          <label for="gapTarget">Target job</label>
+          <select id="gapTarget"></select>
+        </div>
+        <button class="btn" id="gapRunBtn">Analyze gap</button>
+      </div>
+    </div>
+    <div id="gapOutput"></div>
+  </section>
+
+  <!-- ============ CROSSOVER ============ -->
+  <section class="view" id="view-crossover" aria-labelledby="crossTitle">
+    <span class="sheet-label">Sheet 11 · Career Crossover Engine</span>
+    <h2 class="view-title" id="crossTitle">One skill, many industries</h2>
+    <p class="view-sub">A skill is often more portable than a job title. Pick one to see where it travels.</p>
+    <div class="formpanel tick">
+      <div class="formrow">
+        <div>
+          <label for="crossSkill">Skill</label>
+          <select id="crossSkill"></select>
+        </div>
+        <button class="btn" id="crossRunBtn">Show crossover</button>
+      </div>
+    </div>
+    <div id="crossOutput"></div>
+  </section>
+
+</main>
+
+<div class="detail-backdrop" id="detailBackdrop"></div>
+<aside class="detail" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailHeading">
+  <button class="iconbtn closebtn" id="detailClose" aria-label="Close detail panel">✕</button>
+  <div id="detailBody"></div>
+</aside>
+
+<footer>
+  <div class="footer-inner">
+    <p class="closing">
+      <span class="line">Technology changes. Skills evolve. Jobs transform.</span>
+      <span class="line" style="color:var(--blue);">Capability endures.</span>
+      <span class="line dim">Learn the principles. Master the tools. Build the evidence. Verify the work. Adapt continuously.</span>
+    </p>
+    <p class="fine">Educational reference only — not professional certification, licensure, or career guarantee. "Educational information" is distinct from "professional authorization"; for regulated professions, consult the relevant licensing body. Last reviewed 2026-08-12. Source types: industry reporting, vendor documentation, professional-body guidance — verify current information before relying on it for major decisions.</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA LAYER — designed so the dataset can be swapped for a live API
+   without touching the rendering code below.
+===================================================================== */
+const DOMAINS = [
+  {id:"ai", name:"Artificial Intelligence", color:"purple", blurb:"LLMs, agents, RAG, prompt & context engineering, responsible AI."},
+  {id:"swe", name:"Software Engineering", color:"blue", blurb:"Front-end, back-end, full-stack, APIs, DevOps, architecture."},
+  {id:"cloud", name:"Cloud Computing", color:"blue", blurb:"AWS, Azure, Google Cloud, containers, infrastructure as code."},
+  {id:"data", name:"Data & Analytics", color:"teal", blurb:"SQL, BI, data engineering, visualization, governance."},
+  {id:"sec", name:"Cybersecurity", color:"red", blurb:"SOC operations, pentesting, IAM, GRC, security architecture."},
+  {id:"ux", name:"UX / Product Design", color:"amber", blurb:"Research, interaction design, systems, prototyping."},
+  {id:"media", name:"Graphics & Creative Tech", color:"amber", blurb:"Motion, 3D, VFX, generative media, publishing."},
+  {id:"aec", name:"AEC / BIM / Engineering", color:"teal", blurb:"Architecture, structures, MEP, civil, BIM management."},
+  {id:"mfg", name:"Manufacturing / CAD / CAM", color:"blue", blurb:"Mechanical design, CNC, additive manufacturing, PLM."},
+  {id:"game", name:"Game Dev / Real-Time 3D", color:"purple", blurb:"Unreal, Unity, Godot, technical art, shaders."},
+  {id:"robo", name:"Robotics / Automation", color:"red", blurb:"PLCs, IoT, embedded systems, ROS, machine vision."},
+  {id:"biz", name:"Business / Enterprise Tech", color:"blue", blurb:"ERP, CRM, workflow automation, systems integration."},
+  {id:"pm", name:"Project & Program Mgmt", color:"amber", blurb:"Agile, Scrum, risk, scheduling, portfolio management."},
+  {id:"fin", name:"Finance / FinTech", color:"teal", blurb:"Financial modeling, payments, risk analytics, blockchain."},
+  {id:"net", name:"Networking / Telecom", color:"blue", blurb:"Routing, switching, 5G, SD-WAN, network security."},
+];
+
+// ---- SKILLS -----------------------------------------------------------
+const SKILLS = [
+  {id:"prompt-eng", name:"Prompt & Context Engineering", domain:"ai",
+    crit:{1:"Can write a clear single-turn prompt and recognize vague vs. specific instructions.",
+          2:"Structures multi-step prompts, uses examples, iterates based on output quality.",
+          3:"Designs reusable prompt systems; manages context windows and retrieval grounding.",
+          4:"Architects prompt/context strategy across a product; sets evaluation criteria for a team."}},
+  {id:"ai-verification", name:"AI Output Verification", domain:"ai",
+    crit:{1:"Notices when an AI answer looks off.",2:"Checks AI output against a primary source before using it.",
+          3:"Builds systematic checks (fact-check passes, test suites) for AI-generated work.",
+          4:"Defines verification standards and human-in-the-loop policy for a team or product."}},
+  {id:"rag-arch", name:"RAG / Agent Orchestration", domain:"ai",
+    crit:{1:"Understands what retrieval-augmented generation is for.",2:"Wires a basic retrieval pipeline to a model with guidance.",
+          3:"Designs chunking, embedding and retrieval strategy independently; builds multi-step agents.",
+          4:"Architects production agent systems with monitoring, fallback and cost/latency tradeoffs."}},
+  {id:"python", name:"Python", domain:"swe",
+    crit:{1:"Writes short scripts with variables, loops and conditionals.",2:"Builds small programs using functions, libraries and basic testing.",
+          3:"Ships production code: packaging, testing, performance, integration with APIs.",
+          4:"Designs Python-based system architecture; mentors on idiomatic, maintainable code."}},
+  {id:"javascript", name:"JavaScript / TypeScript", domain:"swe",
+    crit:{1:"Manipulates the DOM and writes basic event handlers.",2:"Builds interactive components with a framework like React.",
+          3:"Ships full applications: state management, testing, performance, accessibility.",
+          4:"Architects front-end systems and sets standards across a codebase."}},
+  {id:"git", name:"Git / Version Control", domain:"swe",
+    crit:{1:"Commits and pushes changes on a single branch.",2:"Branches, merges, resolves simple conflicts, opens pull requests.",
+          3:"Manages complex branching strategies, rebases, and CI-integrated workflows.",
+          4:"Designs a team's git workflow, release strategy and repository architecture."}},
+  {id:"cloud-arch", name:"Cloud Architecture", domain:"cloud",
+    crit:{1:"Understands compute, storage and networking as cloud concepts.",2:"Deploys a basic application to a cloud platform with guidance.",
+          3:"Designs resilient, cost-aware architectures using managed services and IaC.",
+          4:"Sets cloud strategy across an organization, including multi-cloud and cost governance."}},
+  {id:"iac", name:"Infrastructure as Code", domain:"cloud",
+    crit:{1:"Reads a Terraform or CloudFormation file and understands its purpose.",2:"Writes basic IaC to provision simple resources.",
+          3:"Builds modular, reusable IaC for production environments with state management.",
+          4:"Architects IaC standards, module libraries and governance across teams."}},
+  {id:"sql", name:"SQL", domain:"data",
+    crit:{1:"Writes basic SELECT queries with filters.",2:"Joins multiple tables, aggregates, writes subqueries.",
+          3:"Optimizes complex queries, designs schemas, writes window functions.",
+          4:"Architects data models and query standards for large-scale systems."}},
+  {id:"data-viz", name:"Data Visualization", domain:"data",
+    crit:{1:"Builds a basic chart from a dataset.",2:"Builds a dashboard with multiple linked visuals and filters.",
+          3:"Designs visualizations that reveal insight for a specific audience and decision.",
+          4:"Sets visualization and reporting standards across an organization."}},
+  {id:"data-eng", name:"Data Engineering / ETL", domain:"data",
+    crit:{1:"Understands the difference between a data lake and a warehouse.",2:"Builds a basic ETL pipeline with guidance.",
+          3:"Designs production pipelines with orchestration, testing and monitoring.",
+          4:"Architects an organization's data platform and governance model."}},
+  {id:"netsec", name:"Network & Cloud Security", domain:"sec",
+    crit:{1:"Understands firewalls, VPNs and basic threat concepts.",2:"Configures security controls and reads security alerts with guidance.",
+          3:"Investigates incidents, hardens systems, and runs vulnerability assessments independently.",
+          4:"Designs an organization's security architecture and incident-response program."}},
+  {id:"pentest", name:"Penetration Testing", domain:"sec",
+    crit:{1:"Understands common attack categories (e.g., injection, phishing).",2:"Runs guided scans and interprets vulnerability scanner output.",
+          3:"Plans and executes authorized penetration tests, writes findings reports.",
+          4:"Leads red-team engagements and sets testing methodology for an organization."}},
+  {id:"ux-research", name:"UX Research", domain:"ux",
+    crit:{1:"Understands the purpose of user interviews and usability testing.",2:"Runs a basic usability test session with a script.",
+          3:"Designs and runs independent research studies; synthesizes findings into decisions.",
+          4:"Sets research strategy and methodology standards across a product organization."}},
+  {id:"ui-design", name:"UI / Interaction Design", domain:"ux",
+    crit:{1:"Builds a basic wireframe.",2:"Designs functional screens using a design system.",
+          3:"Designs end-to-end flows with interaction detail, accessibility and responsive behavior.",
+          4:"Builds and governs a design system used across products."}},
+  {id:"bim-coord", name:"BIM Coordination", domain:"aec",
+    crit:{1:"Navigates a federated BIM model to view elements.",2:"Runs clash detection and logs issues with guidance.",
+          3:"Coordinates multi-discipline models independently; manages model exchange standards.",
+          4:"Sets BIM execution plans and information-management strategy for a program."}},
+  {id:"parametric-cad", name:"Parametric / Computational Design", domain:"aec",
+    crit:{1:"Builds basic parametric geometry from a tutorial.",2:"Builds a working parametric definition for a defined problem.",
+          3:"Designs custom computational workflows and scripts for project-specific needs.",
+          4:"Architects computational design systems and standards across a practice."}},
+  {id:"structural-analysis", name:"Structural Analysis", domain:"aec",
+    crit:{1:"Understands basic load paths and material behavior.",2:"Runs guided structural analysis on simple elements.",
+          3:"Designs and verifies structural systems independently against code.",
+          4:"Signs and takes professional responsibility for complex structural designs."}},
+  {id:"mech-cad", name:"Mechanical / Parametric CAD", domain:"mfg",
+    crit:{1:"Builds basic 3D parts from a tutorial.",2:"Builds assemblies with constraints and basic drawings.",
+          3:"Designs manufacturable parts independently, accounting for tolerances and materials.",
+          4:"Architects product design standards and DFM processes across a team."}},
+  {id:"cnc-cam", name:"CNC / CAM Programming", domain:"mfg",
+    crit:{1:"Understands basic machining operations.",2:"Programs simple toolpaths with guidance.",
+          3:"Programs complex multi-axis toolpaths independently; optimizes for cycle time.",
+          4:"Sets CAM standards and process planning across a manufacturing operation."}},
+  {id:"game-scripting", name:"Game Engine Scripting", domain:"game",
+    crit:{1:"Modifies existing scripts/blueprints in a tutorial project.",2:"Builds basic gameplay systems independently.",
+          3:"Architects gameplay systems, optimizes performance, ships a full game feature.",
+          4:"Sets technical architecture and standards for an engine-based production."}},
+  {id:"robotics-prog", name:"Robotics / Embedded Programming", domain:"robo",
+    crit:{1:"Wires and programs a basic microcontroller circuit.",2:"Builds a simple sensor/actuator control loop.",
+          3:"Designs autonomous behaviors and integrates ROS-based systems independently.",
+          4:"Architects robotic systems and safety standards across a program."}},
+  {id:"biz-analysis", name:"Business Process Analysis", domain:"biz",
+    crit:{1:"Documents a basic process flow.",2:"Gathers requirements and maps current-vs-future state with guidance.",
+          3:"Leads requirements gathering and process redesign independently.",
+          4:"Sets enterprise process and systems-integration strategy."}},
+  {id:"agile-pm", name:"Agile / Project Management", domain:"pm",
+    crit:{1:"Understands the purpose of a sprint and a backlog.",2:"Runs basic ceremonies and tracks a project plan with guidance.",
+          3:"Manages complex projects independently, including risk and stakeholder alignment.",
+          4:"Sets program and portfolio management standards across an organization."}},
+  {id:"fin-model", name:"Financial Modeling", domain:"fin",
+    crit:{1:"Builds a basic spreadsheet budget.",2:"Builds a three-statement model with guidance.",
+          3:"Builds complex valuation and scenario models independently.",
+          4:"Sets financial modeling standards and reviews models across a firm."}},
+  {id:"network-admin", name:"Network Administration", domain:"net",
+    crit:{1:"Understands IP addressing and basic connectivity concepts.",2:"Configures switches, routers and VLANs with guidance.",
+          3:"Designs and troubleshoots enterprise network architecture independently.",
+          4:"Architects network strategy, including SD-WAN and cloud networking, across an organization."}},
+  {id:"communication", name:"Communication", domain:"pm",
+    crit:{1:"Explains own work clearly to a direct teammate.",2:"Presents work to a small group and handles basic questions.",
+          3:"Communicates complex tradeoffs to mixed technical/non-technical audiences.",
+          4:"Shapes organizational narrative and influences decisions at a strategic level."}},
+];
+
+// ---- SOFTWARE -----------------------------------------------------------
+const SOFTWARE = [
+  {id:"chatgpt-claude-apis", name:"LLM Model APIs (Claude, GPT, Gemini)", vendor:"Anthropic / OpenAI / Google", domain:"ai", category:"Model API", primary:"Text/code generation, reasoning, agentic tool use", difficulty:"Beginner-friendly, professional depth in orchestration", alt:"Open-weight models via Hugging Face", ai:"The product itself is the AI capability"},
+  {id:"langchain", name:"LangChain / LlamaIndex", vendor:"Open source", domain:"ai", category:"Orchestration framework", primary:"RAG pipelines, agent orchestration", difficulty:"Intermediate", alt:"Custom orchestration code", ai:"Framework for building AI-native applications"},
+  {id:"vscode-copilot", name:"GitHub Copilot", vendor:"GitHub/Microsoft", domain:"ai", category:"AI coding assistant", primary:"In-editor code suggestion and chat", difficulty:"Beginner-friendly", alt:"Other in-IDE AI assistants", ai:"Inline code generation, chat-based refactoring"},
+  {id:"vscode", name:"Visual Studio Code", vendor:"Microsoft", domain:"swe", category:"IDE", primary:"General-purpose code editing", difficulty:"Beginner-friendly", alt:"JetBrains IDEs, Neovim", ai:"Extension-based AI assistants"},
+  {id:"react", name:"React / Next.js", vendor:"Meta / Vercel", domain:"swe", category:"Front-end framework", primary:"Building interactive web UIs", difficulty:"Intermediate", alt:"Vue, Angular, Svelte", ai:"AI-assisted component generation via IDE tooling"},
+  {id:"docker", name:"Docker", vendor:"Docker Inc.", domain:"swe", category:"Containerization", primary:"Packaging applications into portable containers", difficulty:"Intermediate", alt:"Podman", ai:"None built-in"},
+  {id:"aws", name:"Amazon Web Services", vendor:"Amazon", domain:"cloud", category:"Cloud platform", primary:"Compute, storage, managed services at scale", difficulty:"Steep — broad service surface", alt:"Azure, Google Cloud", ai:"Bedrock, SageMaker, Q Developer"},
+  {id:"azure", name:"Microsoft Azure", vendor:"Microsoft", domain:"cloud", category:"Cloud platform", primary:"Enterprise cloud infrastructure and identity", difficulty:"Steep", alt:"AWS, Google Cloud", ai:"Azure AI Foundry, Copilot integrations"},
+  {id:"gcp", name:"Google Cloud Platform", vendor:"Google", domain:"cloud", category:"Cloud platform", primary:"Data, ML and compute infrastructure", difficulty:"Steep", alt:"AWS, Azure", ai:"Vertex AI, Gemini integrations"},
+  {id:"terraform", name:"Terraform", vendor:"HashiCorp", domain:"cloud", category:"Infrastructure as code", primary:"Declarative cloud provisioning", difficulty:"Intermediate", alt:"Pulumi, native IaC (CloudFormation, Bicep)", ai:"AI-assisted module generation via IDE tooling"},
+  {id:"powerbi", name:"Power BI", vendor:"Microsoft", domain:"data", category:"Business intelligence", primary:"Dashboards and reporting over structured data", difficulty:"Beginner-friendly to intermediate", alt:"Tableau, Looker", ai:"Copilot-assisted DAX and narrative summaries"},
+  {id:"tableau", name:"Tableau", vendor:"Salesforce", domain:"data", category:"Business intelligence", primary:"Visual analytics and dashboards", difficulty:"Intermediate", alt:"Power BI, Looker", ai:"Einstein-assisted insights"},
+  {id:"snowflake", name:"Snowflake", vendor:"Snowflake Inc.", domain:"data", category:"Cloud data warehouse", primary:"Large-scale structured data storage and query", difficulty:"Intermediate to advanced", alt:"BigQuery, Databricks", ai:"Cortex AI functions"},
+  {id:"dbt", name:"dbt", vendor:"dbt Labs", domain:"data", category:"Data transformation", primary:"SQL-based ELT transformation and testing", difficulty:"Intermediate", alt:"Custom SQL pipelines", ai:"AI-assisted model documentation"},
+  {id:"splunk", name:"SIEM Platforms (e.g., Splunk)", vendor:"Splunk/Cisco", domain:"sec", category:"Security monitoring", primary:"Log aggregation, correlation, alerting", difficulty:"Advanced", alt:"Microsoft Sentinel, Elastic Security", ai:"AI-assisted anomaly detection"},
+  {id:"burp", name:"Burp Suite", vendor:"PortSwigger", domain:"sec", category:"Security testing", primary:"Web application penetration testing", difficulty:"Intermediate to advanced", alt:"OWASP ZAP", ai:"None built-in"},
+  {id:"figma", name:"Figma", vendor:"Figma/Adobe", domain:"ux", category:"Design & prototyping", primary:"UI design, prototyping, design systems", difficulty:"Beginner-friendly to intermediate", alt:"Sketch, Adobe XD, Framer", ai:"Figma AI for layout and content generation"},
+  {id:"photoshop", name:"Adobe Photoshop", vendor:"Adobe", domain:"media", category:"Raster image editing", primary:"Photo editing, compositing", difficulty:"Intermediate", alt:"Affinity Photo, GIMP", ai:"Generative Fill, Generative Expand"},
+  {id:"premiere", name:"Adobe Premiere Pro", vendor:"Adobe", domain:"media", category:"Video editing", primary:"Non-linear video editing", difficulty:"Intermediate", alt:"DaVinci Resolve, Final Cut Pro", ai:"AI-assisted transcription, scene edit detection"},
+  {id:"blender", name:"Blender", vendor:"Blender Foundation", domain:"media", category:"3D modeling / animation", primary:"3D modeling, rendering, animation", difficulty:"Intermediate to advanced", alt:"Cinema 4D, Maya", ai:"Growing ecosystem of AI plugins"},
+  {id:"revit", name:"Autodesk Revit", vendor:"Autodesk", domain:"aec", category:"BIM authoring", primary:"Building information modeling for architecture/MEP/structure", difficulty:"Steep", alt:"Archicad, Vectorworks", ai:"Autodesk AI features (generative layout, insight)"},
+  {id:"autocad", name:"AutoCAD", vendor:"Autodesk", domain:"aec", category:"2D/3D CAD drafting", primary:"Technical drafting across disciplines", difficulty:"Intermediate", alt:"BricsCAD, DraftSight", ai:"AI-assisted drawing cleanup features"},
+  {id:"navisworks", name:"Navisworks", vendor:"Autodesk", domain:"aec", category:"Model coordination", primary:"Clash detection, model federation, construction sequencing", difficulty:"Intermediate", alt:"Solibri, BIM Collab", ai:"None built-in"},
+  {id:"etabs", name:"ETABS / SAP2000", vendor:"CSI", domain:"aec", category:"Structural analysis", primary:"Structural modeling and code-based design checks", difficulty:"Advanced", alt:"Robot Structural Analysis, STAAD", ai:"None built-in"},
+  {id:"solidworks", name:"SolidWorks", vendor:"Dassault Systèmes", domain:"mfg", category:"Parametric CAD", primary:"Mechanical part and assembly design", difficulty:"Intermediate to advanced", alt:"Fusion, Inventor, Onshape", ai:"AI-assisted generative design (via add-ons)"},
+  {id:"fusion360", name:"Autodesk Fusion", vendor:"Autodesk", domain:"mfg", category:"CAD/CAM/CAE", primary:"Integrated design, simulation and manufacturing", difficulty:"Intermediate", alt:"SolidWorks, Onshape", ai:"Generative design tools"},
+  {id:"unreal", name:"Unreal Engine", vendor:"Epic Games", domain:"game", category:"Real-time 3D engine", primary:"Game and real-time visualization development", difficulty:"Advanced", alt:"Unity, Godot", ai:"AI-assisted content and MetaHuman tooling"},
+  {id:"unity", name:"Unity", vendor:"Unity Technologies", domain:"game", category:"Real-time 3D engine", primary:"Cross-platform game development", difficulty:"Intermediate to advanced", alt:"Unreal, Godot", ai:"Unity Muse/Sentis AI tooling"},
+  {id:"ros", name:"ROS / ROS 2", vendor:"Open Robotics", domain:"robo", category:"Robotics middleware", primary:"Robot software integration and control", difficulty:"Advanced", alt:"Vendor-specific robot SDKs", ai:"Growing integration with vision/AI models"},
+  {id:"salesforce", name:"Salesforce", vendor:"Salesforce", domain:"biz", category:"CRM platform", primary:"Customer relationship management and automation", difficulty:"Intermediate", alt:"HubSpot, Dynamics 365", ai:"Einstein AI features"},
+  {id:"jira", name:"Jira / Confluence", vendor:"Atlassian", domain:"pm", category:"Project & knowledge management", primary:"Agile issue tracking and documentation", difficulty:"Beginner-friendly", alt:"Asana, Monday, Linear", ai:"Atlassian Intelligence features"},
+  {id:"excel", name:"Excel", vendor:"Microsoft", domain:"fin", category:"Spreadsheet / modeling", primary:"Financial modeling, analysis, reporting", difficulty:"Beginner-friendly to advanced", alt:"Google Sheets", ai:"Copilot-assisted formulas and analysis"},
+];
+
+// ---- CERTIFICATIONS -----------------------------------------------------------
+const CERTS = [
+  {id:"aws-saa", name:"AWS Certified Solutions Architect", category:"Cloud", difficulty:"Intermediate", prereq:"Hands-on AWS experience recommended", skills:"Cloud architecture, IAM, networking, cost design", jobs:["cloud-engineer"]},
+  {id:"az-900", name:"Microsoft Azure Fundamentals (AZ-900)", category:"Cloud", difficulty:"Beginner", prereq:"None", skills:"Core cloud concepts, Azure services overview", jobs:["cloud-engineer"]},
+  {id:"comptia-sec", name:"CompTIA Security+", category:"Security", difficulty:"Beginner to intermediate", prereq:"Basic networking knowledge recommended", skills:"Security fundamentals, threats, cryptography basics", jobs:["soc-analyst","pentester"]},
+  {id:"cissp", name:"CISSP", category:"Security", difficulty:"Advanced", prereq:"Several years of security work experience", skills:"Security architecture, governance, risk management", jobs:["security-architect","pentester"]},
+  {id:"pmp", name:"PMP (Project Management Professional)", category:"Project Management", difficulty:"Intermediate to advanced", prereq:"Documented project management experience", skills:"Scheduling, risk, stakeholder and resource management", jobs:["project-manager"]},
+  {id:"psm", name:"Professional Scrum Master (PSM I)", category:"Project Management", difficulty:"Beginner to intermediate", prereq:"None", skills:"Scrum framework, facilitation, agile principles", jobs:["project-manager"]},
+  {id:"autodesk-cert", name:"Autodesk Certified Professional (Revit)", category:"AEC", difficulty:"Intermediate", prereq:"Working knowledge of Revit", skills:"BIM authoring, documentation workflows", jobs:["bim-coordinator"]},
+  {id:"ccna", name:"Cisco CCNA", category:"Networking", difficulty:"Intermediate", prereq:"Basic networking knowledge", skills:"Routing, switching, IP addressing, network security basics", jobs:["network-engineer"]},
+  {id:"databricks-cert", name:"Databricks Certified Data Engineer", category:"Data", difficulty:"Intermediate to advanced", prereq:"SQL and Spark experience", skills:"Pipeline design, lakehouse architecture", jobs:["data-engineer"]},
+  {id:"cfa1", name:"CFA Level I", category:"Finance", difficulty:"Advanced", prereq:"Strong quantitative background recommended", skills:"Financial analysis, ethics, quantitative methods", jobs:["financial-analyst"]},
+];
+
+// ---- FILE FORMATS -----------------------------------------------------------
+const FORMATS = [
+  {name:"IFC", stores:"Building elements, relationships, properties (open BIM standard)", missing:"Proprietary parametric intelligence of authoring software", use:"Cross-platform BIM exchange", risk:"Geometry/parameter simplification on export"},
+  {name:"DWG", stores:"2D/3D CAD geometry, layers, blocks", missing:"Parametric BIM relationships", use:"CAD drafting exchange", risk:"Version compatibility between CAD releases"},
+  {name:"RVT", stores:"Full parametric BIM model", missing:"Portable outside Revit-compatible software", use:"Native Revit authoring", risk:"Not directly readable by non-Autodesk tools"},
+  {name:"glTF / GLB", stores:"3D geometry, materials, animation for real-time rendering", missing:"CAD-level parametric history", use:"Web and real-time 3D delivery", risk:"Loss of editable design history"},
+  {name:"STEP / IGES", stores:"Precise 3D solid geometry for manufacturing", missing:"Native parametric feature tree", use:"CAD interoperability between mechanical systems", risk:"Feature history lost; geometry-only exchange"},
+  {name:"STL", stores:"Triangulated mesh surface geometry", missing:"Color, units metadata (in classic STL), precision curves", use:"3D printing / additive manufacturing", risk:"Faceted approximation of curved surfaces"},
+  {name:"CSV", stores:"Flat tabular data", missing:"Data types, relationships, formatting", use:"Simple data exchange between systems", risk:"Type ambiguity (e.g., leading zeros, dates)"},
+  {name:"JSON", stores:"Structured, nested data objects", missing:"Native schema enforcement (without extra tooling)", use:"API data exchange, configuration", risk:"Silent structural mismatches without schema validation"},
+  {name:"GeoJSON", stores:"Geographic geometry with coordinate reference", missing:"Complex attribute schemas at scale", use:"Web mapping and lightweight GIS exchange", risk:"Coordinate system assumptions (WGS84 default)"},
+  {name:"Shapefile", stores:"Vector GIS geometry and attributes (multi-file format)", missing:"Unicode-safe field names (legacy constraints)", use:"Traditional GIS data exchange", risk:"10-character field name limit truncates data"},
+  {name:"PDF", stores:"Fixed-layout visual document content", missing:"Editable source geometry or data", use:"Final-form document sharing", risk:"Not intended for round-trip editing"},
+  {name:"SVG", stores:"Vector graphics as XML markup", missing:"Raster image detail", use:"Scalable icons, diagrams, web graphics", risk:"Complex effects may not render identically across viewers"},
+  {name:"XLSX", stores:"Tabular data, formulas, formatting", missing:"True relational integrity across sheets", use:"Spreadsheet-based data and modeling exchange", risk:"Formula/reference breakage across versions"},
+  {name:"DGN", stores:"CAD/BIM geometry (Bentley ecosystem)", missing:"Full fidelity outside Bentley-compatible tools", use:"Infrastructure and civil design exchange", risk:"Cross-vendor translation loss"},
+];
+
+// ---- JOBS -----------------------------------------------------------
+const JOBS = [
+  {id:"ai-engineer", title:"AI Engineer", domain:"ai", industry:"Technology / Software", seniority:"Intermediate–Senior",
+    resp:["Build and maintain AI-powered features (RAG pipelines, agents, model integrations)","Evaluate and select models for specific tasks","Own prompt and context strategy for production systems"],
+    reqSoftware:["chatgpt-claude-apis","langchain","vscode"], recSoftware:["docker","aws"],
+    reqSkills:["python","prompt-eng","rag-arch"], recSkills:["cloud-arch","sql"],
+    human:["Communication","Problem solving","Ethics"],
+    aiAssist:["Drafting boilerplate integration code","Summarizing model documentation","Generating test cases"],
+    verify:["Model accuracy and hallucination rate on real data","Safety and bias in production outputs","Cost and latency tradeoffs"],
+    certs:[], portfolio:["A working RAG or agent demo with documented evaluation results"],
+    related:["prompt-designer","data-engineer","fullstack-dev"], transferable:["python","prompt-eng"]},
+
+  {id:"prompt-designer", title:"AI Workflow / Prompt Designer", domain:"ai", industry:"Cross-industry", seniority:"Entry–Intermediate",
+    resp:["Design prompt systems and structured workflows for AI-assisted tasks","Test and iterate on output quality across model versions","Document prompt patterns for reuse across a team"],
+    reqSoftware:["chatgpt-claude-apis"], recSoftware:["langchain"],
+    reqSkills:["prompt-eng","ai-verification"], recSkills:["communication"],
+    human:["Communication","Creative problem solving","Adaptability"],
+    aiAssist:["Generating prompt variations to test","Summarizing evaluation results"],
+    verify:["Whether output actually meets the task's real requirements","Bias or unsafe content in generated text"],
+    certs:[], portfolio:["A documented prompt-system case study showing iteration and measured improvement"],
+    related:["ai-engineer","ux-designer"], transferable:["prompt-eng","communication"]},
+
+  {id:"fullstack-dev", title:"Full-Stack Developer", domain:"swe", industry:"Technology / Software", seniority:"Entry–Senior",
+    resp:["Build and maintain web applications end to end","Design and consume APIs","Participate in code review and testing"],
+    reqSoftware:["vscode","react","git"], recSoftware:["docker","vscode-copilot"],
+    reqSkills:["javascript","git","sql"], recSkills:["cloud-arch"],
+    human:["Problem solving","Collaboration","Communication"],
+    aiAssist:["Boilerplate code generation","Writing unit tests","Explaining unfamiliar code"],
+    verify:["Correctness and security of AI-suggested code","Whether generated code matches team conventions"],
+    certs:[], portfolio:["A deployed full-stack application with a public repository and README"],
+    related:["cloud-engineer","ai-engineer"], transferable:["javascript","git"]},
+
+  {id:"cloud-engineer", title:"Cloud Engineer", domain:"cloud", industry:"Technology / Cross-industry", seniority:"Intermediate–Senior",
+    resp:["Design and provision cloud infrastructure","Automate deployment with infrastructure as code","Monitor cost, performance and reliability"],
+    reqSoftware:["aws","terraform"], recSoftware:["azure","gcp","docker"],
+    reqSkills:["cloud-arch","iac"], recSkills:["python","netsec"],
+    human:["Systems thinking","Communication","Adaptability"],
+    aiAssist:["Drafting IaC modules","Summarizing cost/usage reports"],
+    verify:["Security configuration of provisioned resources","Cost implications of AI-suggested architecture"],
+    certs:["aws-saa","az-900"], portfolio:["A documented cloud deployment with architecture diagram and IaC repository"],
+    related:["network-engineer","soc-analyst","data-engineer"], transferable:["cloud-arch","iac"]},
+
+  {id:"data-analyst", title:"Data Analyst", domain:"data", industry:"Cross-industry", seniority:"Entry–Intermediate",
+    resp:["Clean and explore datasets","Build dashboards and reports","Communicate findings to stakeholders"],
+    reqSoftware:["powerbi","excel"], recSoftware:["tableau"],
+    reqSkills:["sql","data-viz"], recSkills:["communication"],
+    human:["Analytical thinking","Communication","Attention to accuracy"],
+    aiAssist:["Drafting SQL queries from plain-language questions","Summarizing dataset findings"],
+    verify:["Statistical validity of AI-suggested conclusions","Whether a chart actually supports the stated insight"],
+    certs:[], portfolio:["A dashboard project with a written analysis of a real or public dataset"],
+    related:["data-engineer","business-analyst","financial-analyst"], transferable:["sql","data-viz"]},
+
+  {id:"data-engineer", title:"Data Engineer", domain:"data", industry:"Technology / Cross-industry", seniority:"Intermediate–Senior",
+    resp:["Build and maintain data pipelines","Design data models and warehouses","Ensure data quality and governance"],
+    reqSoftware:["snowflake","dbt"], recSoftware:["aws","python"],
+    reqSkills:["sql","data-eng","python"], recSkills:["cloud-arch"],
+    human:["Systems thinking","Problem solving","Documentation"],
+    aiAssist:["Generating transformation SQL","Documenting pipeline logic"],
+    verify:["Data lineage accuracy","Whether AI-generated transformations preserve data integrity"],
+    certs:["databricks-cert"], portfolio:["An end-to-end pipeline project moving raw data to an analytics-ready model"],
+    related:["data-analyst","cloud-engineer","ai-engineer"], transferable:["sql","python"]},
+
+  {id:"soc-analyst", title:"SOC / Security Analyst", domain:"sec", industry:"Cross-industry", seniority:"Entry–Intermediate",
+    resp:["Monitor security alerts and triage incidents","Investigate suspicious activity","Escalate and document findings"],
+    reqSoftware:["splunk"], recSoftware:["aws"],
+    reqSkills:["netsec"], recSkills:["python"],
+    human:["Attention to detail","Communication under pressure","Ethics"],
+    aiAssist:["Summarizing alert volume and triage priority","Drafting incident reports"],
+    verify:["Whether an AI-flagged anomaly is a true positive","Legal/compliance implications of an incident response action"],
+    certs:["comptia-sec"], portfolio:["A documented incident-response tabletop exercise or home-lab investigation"],
+    related:["pentester","cloud-engineer","security-architect"], transferable:["netsec"]},
+
+  {id:"pentester", title:"Penetration Tester", domain:"sec", industry:"Cross-industry", seniority:"Intermediate–Senior",
+    resp:["Plan and execute authorized security assessments","Identify and document vulnerabilities","Recommend remediation"],
+    reqSoftware:["burp"], recSoftware:["splunk"],
+    reqSkills:["pentest","netsec"], recSkills:["python"],
+    human:["Ethics","Communication","Persistence"],
+    aiAssist:["Summarizing scan output","Drafting report language"],
+    verify:["Whether a finding is exploitable in the real environment (not just theoretical)","Scope and legal authorization boundaries"],
+    certs:["comptia-sec","cissp"], portfolio:["A documented, authorized lab penetration test report"],
+    related:["soc-analyst","security-architect"], transferable:["pentest","netsec"]},
+
+  {id:"security-architect", title:"Security Architect", domain:"sec", industry:"Cross-industry", seniority:"Senior",
+    resp:["Design an organization's security architecture","Set standards for identity, network and application security","Advise on risk and compliance"],
+    reqSoftware:["splunk","aws"], recSoftware:["azure"],
+    reqSkills:["netsec","pentest"], recSkills:["cloud-arch"],
+    human:["Systems thinking","Leadership","Communication"],
+    aiAssist:["Drafting policy documentation","Summarizing regulatory requirements"],
+    verify:["Regulatory and legal accuracy of AI-drafted policy","Architecture decisions under real threat models"],
+    certs:["cissp"], portfolio:["A documented security architecture proposal with threat model"],
+    related:["soc-analyst","cloud-engineer"], transferable:["netsec","cloud-arch"]},
+
+  {id:"ux-designer", title:"UX Designer", domain:"ux", industry:"Technology / Cross-industry", seniority:"Entry–Senior",
+    resp:["Research user needs","Design wireframes, flows and prototypes","Test and iterate designs with users"],
+    reqSoftware:["figma"], recSoftware:["vscode"],
+    reqSkills:["ux-research","ui-design"], recSkills:["communication"],
+    human:["Empathy","Communication","Creative problem solving"],
+    aiAssist:["Generating layout variations","Drafting research summaries"],
+    verify:["Whether AI-suggested design actually solves the user's real problem","Accessibility of AI-generated layouts"],
+    certs:[], portfolio:["A case study showing research, iteration and outcome for a real or self-directed project"],
+    related:["prompt-designer","business-analyst"], transferable:["ui-design","communication"]},
+
+  {id:"bim-coordinator", title:"BIM Coordinator", domain:"aec", industry:"Architecture / Construction", seniority:"Intermediate",
+    resp:["Coordinate multi-discipline BIM models","Run clash detection and manage issue resolution","Maintain modeling standards and templates"],
+    reqSoftware:["revit","navisworks"], recSoftware:["autocad"],
+    reqSkills:["bim-coord","parametric-cad"], recSkills:["communication"],
+    human:["Communication","Attention to detail","Collaboration"],
+    aiAssist:["Summarizing clash reports","Drafting coordination meeting minutes"],
+    verify:["Constructability of AI-flagged clash resolutions","Compliance with project information requirements"],
+    certs:["autodesk-cert"], portfolio:["A federated model coordination workflow with clash-report documentation"],
+    related:["structural-engineer","mechanical-designer"], transferable:["bim-coord","parametric-cad"]},
+
+  {id:"structural-engineer", title:"Structural Engineer (BIM)", domain:"aec", industry:"Architecture / Construction", seniority:"Intermediate–Senior",
+    resp:["Design and analyze structural systems","Coordinate structural BIM models with other disciplines","Verify designs against code"],
+    reqSoftware:["etabs","revit"], recSoftware:["navisworks"],
+    reqSkills:["structural-analysis","bim-coord"], recSkills:["communication"],
+    human:["Analytical thinking","Professional judgment","Communication"],
+    aiAssist:["Drafting calculation documentation","Summarizing code sections"],
+    verify:["Structural safety of any AI-assisted calculation — always independently verified","Code compliance in final design"],
+    certs:[], portfolio:["A structural design package with calculations, drawings and BIM coordination"],
+    related:["bim-coordinator","mechanical-designer"], transferable:["structural-analysis","bim-coord"]},
+
+  {id:"mechanical-designer", title:"Mechanical Designer", domain:"mfg", industry:"Manufacturing", seniority:"Entry–Intermediate",
+    resp:["Design mechanical parts and assemblies","Produce manufacturing drawings","Coordinate with manufacturing on tolerances and materials"],
+    reqSoftware:["solidworks"], recSoftware:["fusion360"],
+    reqSkills:["mech-cad"], recSkills:["cnc-cam"],
+    human:["Attention to detail","Problem solving","Communication"],
+    aiAssist:["Generating design variations for review","Drafting design documentation"],
+    verify:["Manufacturability and tolerance stack-up of any AI-suggested design change","Material and safety factor assumptions"],
+    certs:[], portfolio:["A manufacturable part/assembly with drawings and a design-rationale writeup"],
+    related:["cnc-programmer","robotics-engineer"], transferable:["mech-cad"]},
+
+  {id:"cnc-programmer", title:"CNC Programmer", domain:"mfg", industry:"Manufacturing", seniority:"Entry–Intermediate",
+    resp:["Program CNC toolpaths from part designs","Optimize cycle time and tool selection","Verify programs before production runs"],
+    reqSoftware:["fusion360"], recSoftware:["solidworks"],
+    reqSkills:["cnc-cam","mech-cad"], recSkills:[],
+    human:["Attention to detail","Problem solving"],
+    aiAssist:["Suggesting toolpath strategies to evaluate"],
+    verify:["Collision-free toolpaths before running on real machinery — always independently verified","Tolerance and finish requirements"],
+    certs:[], portfolio:["A CAM program with simulation and a first-article inspection writeup"],
+    related:["mechanical-designer","robotics-engineer"], transferable:["cnc-cam"]},
+
+  {id:"game-dev", title:"Game Developer", domain:"game", industry:"Entertainment / Interactive Media", seniority:"Entry–Senior",
+    resp:["Build gameplay systems and features","Optimize performance for target platforms","Collaborate with design and art teams"],
+    reqSoftware:["unreal","unity"], recSoftware:["blender"],
+    reqSkills:["game-scripting","javascript"], recSkills:["python"],
+    human:["Creative problem solving","Collaboration","Adaptability"],
+    aiAssist:["Generating placeholder assets and boilerplate scripts","Drafting design documentation"],
+    verify:["Performance impact of AI-generated code","Whether generated content matches the game's tone and IP constraints"],
+    certs:[], portfolio:["A playable game demo or prototype with a technical postmortem"],
+    related:["fullstack-dev","robotics-engineer"], transferable:["game-scripting"]},
+
+  {id:"robotics-engineer", title:"Robotics Engineer", domain:"robo", industry:"Manufacturing / Cross-industry", seniority:"Intermediate–Senior",
+    resp:["Design and program robotic systems","Integrate sensors and control loops","Test for safety and reliability"],
+    reqSoftware:["ros"], recSoftware:["fusion360"],
+    reqSkills:["robotics-prog","mech-cad"], recSkills:["python"],
+    human:["Systems thinking","Problem solving","Safety awareness"],
+    aiAssist:["Drafting control logic scaffolding","Summarizing sensor data logs"],
+    verify:["Physical safety of any AI-suggested control behavior — always independently verified","Real-world sensor reliability vs. simulated results"],
+    certs:[], portfolio:["A working robotic prototype with documented control architecture"],
+    related:["cnc-programmer","mechanical-designer"], transferable:["robotics-prog"]},
+
+  {id:"business-analyst", title:"Business Analyst", domain:"biz", industry:"Cross-industry", seniority:"Entry–Intermediate",
+    resp:["Gather and document business requirements","Map current and future-state processes","Bridge business needs and technical implementation"],
+    reqSoftware:["jira","excel"], recSoftware:["salesforce"],
+    reqSkills:["biz-analysis","communication"], recSkills:["sql"],
+    human:["Communication","Stakeholder management","Analytical thinking"],
+    aiAssist:["Drafting requirements documentation","Summarizing stakeholder interviews"],
+    verify:["Whether documented requirements match actual stakeholder intent","Feasibility of proposed process changes"],
+    certs:[], portfolio:["A process-improvement case study with before/after workflow diagrams"],
+    related:["project-manager","ux-designer","data-analyst"], transferable:["biz-analysis","communication"]},
+
+  {id:"project-manager", title:"Project Manager", domain:"pm", industry:"Cross-industry", seniority:"Intermediate–Senior",
+    resp:["Plan and track project schedules and budgets","Manage risk and stakeholder communication","Lead cross-functional teams to delivery"],
+    reqSoftware:["jira"], recSoftware:["excel"],
+    reqSkills:["agile-pm","communication"], recSkills:["biz-analysis"],
+    human:["Leadership","Communication","Adaptability"],
+    aiAssist:["Drafting status reports","Summarizing meeting notes into action items"],
+    verify:["Accuracy of AI-generated status summaries against real project state","Risk assessments before they reach stakeholders"],
+    certs:["pmp","psm"], portfolio:["A documented project retrospective with schedule, risk log and outcome"],
+    related:["business-analyst","bim-coordinator"], transferable:["agile-pm","communication"]},
+
+  {id:"financial-analyst", title:"Financial Analyst", domain:"fin", industry:"Finance / Cross-industry", seniority:"Entry–Intermediate",
+    resp:["Build financial models and forecasts","Analyze performance against budget","Present findings to decision-makers"],
+    reqSoftware:["excel"], recSoftware:["powerbi"],
+    reqSkills:["fin-model","sql"], recSkills:["data-viz"],
+    human:["Analytical thinking","Communication","Attention to accuracy"],
+    aiAssist:["Drafting model documentation","Summarizing earnings reports"],
+    verify:["Every formula and assumption in an AI-touched financial model — always independently verified","Regulatory disclosure accuracy"],
+    certs:["cfa1"], portfolio:["A financial model with documented assumptions and sensitivity analysis"],
+    related:["data-analyst","business-analyst"], transferable:["fin-model","sql"]},
+
+  {id:"network-engineer", title:"Network Engineer", domain:"net", industry:"Cross-industry", seniority:"Intermediate",
+    resp:["Design and maintain network infrastructure","Troubleshoot connectivity and performance issues","Implement network security controls"],
+    reqSoftware:["aws"], recSoftware:["azure"],
+    reqSkills:["network-admin","netsec"], recSkills:["python"],
+    human:["Problem solving","Systems thinking","Communication"],
+    aiAssist:["Summarizing network logs","Drafting configuration documentation"],
+    verify:["Security implications of any AI-suggested configuration change","Real-world traffic behavior vs. modeled predictions"],
+    certs:["ccna"], portfolio:["A documented network design with topology diagram and configuration"],
+    related:["cloud-engineer","soc-analyst"], transferable:["network-admin","netsec"]},
+];
+
+// index for quick lookup
+const jobById = Object.fromEntries(JOBS.map(j=>[j.id,j]));
+const skillById = Object.fromEntries(SKILLS.map(s=>[s.id,s]));
+const softById = Object.fromEntries(SOFTWARE.map(s=>[s.id,s]));
+const domainById = Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
+
+const LADDER = [
+  {lv:"01",badge:"AWARE",name:"Awareness",desc:"Understand terminology, purpose and basic concepts."},
+  {lv:"02",badge:"LEARN",name:"Literacy",desc:"Navigate software, technologies, standards and workflows."},
+  {lv:"03",badge:"PRACTICE",name:"Application",desc:"Complete guided practical tasks."},
+  {lv:"04",badge:"CAPABLE",name:"Production",desc:"Produce independent professional-quality work."},
+  {lv:"05",badge:"PROFESSIONAL",name:"Integration",desc:"Connect multiple technologies, disciplines and workflows."},
+  {lv:"06",badge:"ADVANCED",name:"Professional",desc:"Solve ambiguous real-world problems, document decisions and meet standards."},
+  {lv:"07",badge:"STRATEGIST",name:"Strategic",desc:"Architect systems, lead teams, evaluate technologies, and manage transformation."},
+];
+
+const PRIORITY_STACK = [
+  "AI literacy","AI-assisted productivity","Prompt / context engineering","Data literacy",
+  "Cloud literacy","Cybersecurity awareness","Automation","Software / API literacy",
+  "Systems thinking","Analytical thinking","Creative problem solving","Communication",
+  "Collaboration","Adaptability","Verification & QA","AI output verification"
+];
+
+const ROADMAP_TEMPLATE = [
+  {t:"Foundations", d:"Build baseline literacy in the domain's core terminology and concepts before touching software."},
+  {t:"Core technology", d:"Understand the underlying technology the role depends on, not just the tool's interface."},
+  {t:"Primary software", d:"Get hands-on with the role's required software through guided tutorials."},
+  {t:"Applied projects", d:"Complete small, self-directed projects using the required skills together."},
+  {t:"Industry standards", d:"Learn the conventions, standards and workflows real teams use in this discipline."},
+  {t:"AI augmentation", d:"Learn where AI can assist in this role's workflow — and where human verification is required."},
+  {t:"Portfolio", d:"Turn 1–2 projects into documented, presentable case studies."},
+  {t:"Certification (if useful)", d:"Consider a relevant certification as one input alongside portfolio evidence — not a substitute for it."},
+  {t:"Interview preparation", d:"Practice explaining your projects, decisions and tradeoffs out loud."},
+  {t:"Continuous development", d:"Set a recurring cadence to track new tools and re-verify which fundamentals still hold."},
+];
+
+/* =====================================================================
+   RENDERING
+===================================================================== */
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+
+function chipColor(domainId){ return domainById[domainId]?.color || "blue"; }
+
+function domainOptionList(selectEl){
+  DOMAINS.forEach(d=>{
+    const o=document.createElement("option"); o.value=d.id; o.textContent=d.name; selectEl.appendChild(o);
+  });
+}
+
+// ---- DASHBOARD ----
+function renderDomains(){
+  const grid=$("#domainGrid"); grid.innerHTML="";
+  DOMAINS.forEach(d=>{
+    const jobCount=JOBS.filter(j=>j.domain===d.id).length;
+    const el=document.createElement("div");
+    el.className=`card tick domain-tile ${d.color}`;
+    el.tabIndex=0; el.setAttribute("role","button");
+    el.innerHTML=`<div class="eyebrow">Domain</div><h3>${d.name}</h3><p>${d.blurb}</p><div class="n">${jobCount} role${jobCount===1?"":"s"} mapped →</div>`;
+    el.addEventListener("click",()=>{ showView("careers"); $("#careerDomainFilter").value=d.id; renderCareers(); });
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") el.click(); });
+    grid.appendChild(el);
+  });
+}
+function renderPriority(){
+  const grid=$("#priorityStack"); grid.innerHTML="";
+  PRIORITY_STACK.slice(0,8).forEach((p,i)=>{
+    const el=document.createElement("div");
+    el.className="card tick";
+    el.innerHTML=`<div class="eyebrow">${String(i+1).padStart(2,"0")}</div><h3 style="font-size:15px;">${p}</h3>`;
+    grid.appendChild(el);
+  });
+}
+function renderLadder(){
+  const wrap=$("#ladderList"); wrap.innerHTML="";
+  LADDER.forEach(r=>{
+    const el=document.createElement("div"); el.className="rung";
+    el.innerHTML=`<div class="lv">${r.lv}</div><div class="badge">${r.badge}</div><p><strong>${r.name}.</strong> ${r.desc}</p>`;
+    wrap.appendChild(el);
+  });
+}
+
+// ---- CAREERS ----
+function renderCareers(){
+  const domainF=$("#careerDomainFilter").value, levelF=$("#careerLevelFilter").value;
+  const grid=$("#careerGrid"); grid.innerHTML="";
+  const list=JOBS.filter(j=> (!domainF||j.domain===domainF) && (!levelF||j.seniority.includes(levelF)) );
+  list.forEach(j=>{
+    const d=domainById[j.domain];
+    const el=document.createElement("div");
+    el.className=`card tick ${d.color}`; el.tabIndex=0; el.setAttribute("role","button");
+    el.innerHTML=`<div class="eyebrow">${d.name}</div><h3>${j.title}</h3><p>${j.industry} · ${j.seniority}</p>
+      <div class="meta">${j.reqSkills.slice(0,3).map(s=>`<span class="chip">${skillById[s]?.name||s}</span>`).join("")}</div>`;
+    el.addEventListener("click",()=>openJobDetail(j.id));
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") el.click(); });
+    grid.appendChild(el);
+  });
+  $("#careerCount").textContent=`${list.length} role${list.length===1?"":"s"}`;
+}
+
+function jobDetailHTML(j){
+  const d=domainById[j.domain];
+  return `
+    <div class="eyebrow" style="font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--blue-deep);">${d.name} · Job Role</div>
+    <h3 id="detailHeading">${j.title}</h3>
+    <div class="subline">${j.industry} · ${j.seniority}</div>
+
+    <section>
+      <h4>Primary responsibilities</h4>
+      <ul>${j.resp.map(r=>`<li>${r}</li>`).join("")}</ul>
+    </section>
+
+    <section class="twocol">
+      <div>
+        <h4>Required software</h4>
+        <ul>${j.reqSoftware.map(id=>`<li>${softById[id]?.name||id}</li>`).join("")||"<li>—</li>"}</ul>
+      </div>
+      <div>
+        <h4>Recommended software</h4>
+        <ul>${j.recSoftware.map(id=>`<li>${softById[id]?.name||id}</li>`).join("")||"<li>—</li>"}</ul>
+      </div>
+    </section>
+
+    <section class="twocol">
+      <div>
+        <h4>Required skills</h4>
+        <ul>${j.reqSkills.map(id=>`<li>${skillById[id]?.name||id}</li>`).join("")||"<li>—</li>"}</ul>
+      </div>
+      <div>
+        <h4>Human skills</h4>
+        <ul>${j.human.map(h=>`<li>${h}</li>`).join("")}</ul>
+      </div>
+    </section>
+
+    <section>
+      <h4>AI-Era Augmentation Layer</h4>
+      <div class="ai-box"><h5>AI can assist with</h5><ul>${j.aiAssist.map(a=>`<li>${a}</li>`).join("")}</ul></div>
+      <div class="verify-box"><h5>Human must verify</h5><ul>${j.verify.map(v=>`<li>${v}</li>`).join("")}</ul></div>
+    </section>
+
+    <section>
+      <h4>Certifications</h4>
+      <ul>${j.certs.length? j.certs.map(id=>{const c=CERTS.find(x=>x.id===id); return `<li>${c?c.name:id}</li>`;}).join("") : "<li>No certification is required to enter this role — portfolio evidence matters more.</li>"}</ul>
+    </section>
+
+    <section>
+      <h4>Portfolio expectation</h4>
+      <ul>${j.portfolio.map(p=>`<li>${p}</li>`).join("")}</ul>
+    </section>
+
+    <section>
+      <h4>Related & adjacent jobs</h4>
+      <div>${j.related.map(id=>{const rj=jobById[id]; return rj?`<button class="related-btn" data-job="${id}">${rj.title}</button>`:"";}).join("")}</div>
+    </section>
+  `;
+}
+
+function openJobDetail(id){
+  const j=jobById[id]; if(!j) return;
+  $("#detailBody").innerHTML=jobDetailHTML(j);
+  $$("#detailBody .related-btn").forEach(b=> b.addEventListener("click",()=>openJobDetail(b.dataset.job)) );
+  openDetail();
+}
+
+function softwareDetailHTML(s){
+  const d=domainById[s.domain];
+  const usedBy=JOBS.filter(j=>j.reqSoftware.includes(s.id)||j.recSoftware.includes(s.id));
+  return `
+    <div class="eyebrow" style="font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--blue-deep);">${d?d.name:""} · Software Record</div>
+    <h3 id="detailHeading">${s.name}</h3>
+    <div class="subline">${s.vendor} · ${s.category}</div>
+    <section><h4>Primary use</h4><p style="font-size:13.5px; color:var(--ink-soft); margin:0;">${s.primary}</p></section>
+    <section class="twocol">
+      <div><h4>Difficulty</h4><p style="font-size:13.5px; color:var(--ink-soft); margin:0;">${s.difficulty}</p></div>
+      <div><h4>Alternatives</h4><p style="font-size:13.5px; color:var(--ink-soft); margin:0;">${s.alt}</p></div>
+    </section>
+    <section><h4>AI features</h4><div class="ai-box" style="margin-bottom:0;"><p style="margin:0;">${s.ai}</p></div></section>
+    <section><h4>Jobs that use this</h4><div>${usedBy.map(j=>`<button class="related-btn" data-job="${j.id}">${j.title}</button>`).join("")||"<span style='font-size:13px;color:var(--ink-faint);'>None mapped yet</span>"}</div></section>
+  `;
+}
+function openSoftwareDetail(id){
+  const s=softById[id]; if(!s) return;
+  $("#detailBody").innerHTML=softwareDetailHTML(s);
+  $$("#detailBody .related-btn").forEach(b=> b.addEventListener("click",()=>openJobDetail(b.dataset.job)) );
+  openDetail();
+}
+
+function openDetail(){
+  $("#detailBackdrop").classList.add("show");
+  $("#detailPanel").classList.add("show");
+  $("#detailPanel").focus();
+}
+function closeDetail(){
+  $("#detailBackdrop").classList.remove("show");
+  $("#detailPanel").classList.remove("show");
+}
+$("#detailClose").addEventListener("click",closeDetail);
+$("#detailBackdrop").addEventListener("click",closeDetail);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDetail(); closePopover(); } });
+
+// ---- SKILLS MATRIX ----
+function renderSkillsTable(){
+  const domainF=$("#skillDomainFilter").value;
+  const tbody=$("#skillsTable tbody"); tbody.innerHTML="";
+  const list=SKILLS.filter(s=>!domainF||s.domain===domainF);
+  list.forEach(s=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><strong>${s.name}</strong><br><span style="font-family:var(--font-mono); font-size:10px; color:var(--ink-faint); text-transform:uppercase;">${domainById[s.domain].name}</span></td>`+
+      [1,2,3,4].map(lv=>`<td class="dot-cell" data-skill="${s.id}" data-level="${lv}" tabindex="0" role="button" aria-label="${s.name} level ${lv} — show criteria"><span class="dot on">✓</span></td>`).join("");
+    tbody.appendChild(tr);
+  });
+  $("#skillCount").textContent=`${list.length} skill${list.length===1?"":"s"}`;
+  $$(".dot-cell").forEach(td=> td.addEventListener("click",e=>showCrit(td)) );
+  $$(".dot-cell").forEach(td=> td.addEventListener("keydown",e=>{ if(e.key==="Enter") showCrit(td); }) );
+}
+const LEVEL_NAMES={1:"Beginner",2:"Intermediate",3:"Advanced",4:"Professional"};
+function showCrit(td){
+  const skill=skillById[td.dataset.skill]; const lv=td.dataset.level;
+  const pop=$("#critPopover");
+  pop.innerHTML=`<span class="badge">${skill.name} · ${LEVEL_NAMES[lv]}</span>${skill.crit[lv]}`;
+  const rect=td.getBoundingClientRect();
+  pop.style.top=(window.scrollY+rect.bottom+6)+"px";
+  let left=window.scrollX+rect.left; if(left+260>window.innerWidth-10) left=window.innerWidth-270;
+  pop.style.left=left+"px";
+  pop.classList.add("show");
+}
+function closePopover(){ $("#critPopover").classList.remove("show"); }
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".dot-cell") && !e.target.closest("#critPopover")) closePopover();
+});
+
+// ---- SOFTWARE DIRECTORY ----
+function renderSoftware(){
+  const domainF=$("#softDomainFilter").value, q=$("#softSearch").value.trim().toLowerCase();
+  const grid=$("#softwareGrid"); grid.innerHTML="";
+  const list=SOFTWARE.filter(s=> (!domainF||s.domain===domainF) && (!q||s.name.toLowerCase().includes(q)) );
+  list.forEach(s=>{
+    const d=domainById[s.domain];
+    const el=document.createElement("div");
+    el.className=`card tick ${d.color}`; el.tabIndex=0; el.setAttribute("role","button");
+    el.innerHTML=`<div class="eyebrow">${s.category}</div><h3>${s.name}</h3><p>${s.primary}</p>
+      <div class="meta"><span class="chip">${s.vendor}</span><span class="chip purple">AI-aware</span></div>`;
+    el.addEventListener("click",()=>openSoftwareDetail(s.id));
+    el.addEventListener("keydown",e=>{ if(e.key==="Enter") el.click(); });
+    grid.appendChild(el);
+  });
+  $("#softCount").textContent=`${list.length} tool${list.length===1?"":"s"}`;
+}
+
+// ---- CERTIFICATIONS ----
+function renderCerts(){
+  const grid=$("#certGrid"); grid.innerHTML="";
+  CERTS.forEach(c=>{
+    const el=document.createElement("div");
+    el.className="card tick amber";
+    el.innerHTML=`<div class="eyebrow">${c.category}</div><h3>${c.name}</h3>
+      <p><strong>Difficulty:</strong> ${c.difficulty}<br><strong>Prerequisites:</strong> ${c.prereq}<br><strong>Measures:</strong> ${c.skills}</p>
+      <div class="meta">${c.jobs.map(id=>`<span class="chip">${jobById[id]?.title||id}</span>`).join("")}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+// ---- INTEROP ----
+function renderInterop(){
+  const tbody=$("#interopBody"); tbody.innerHTML="";
+  FORMATS.forEach(f=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><strong>${f.name}</strong></td><td>${f.stores}</td><td>${f.missing}</td><td>${f.use}</td><td>${f.risk}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ---- LEARNING PATH GENERATOR ----
+function populateJobSelects(){
+  [$("#pathTarget"),$("#gapTarget")].forEach(sel=>{
+    sel.innerHTML="";
+    JOBS.forEach(j=>{ const o=document.createElement("option"); o.value=j.id; o.textContent=`${j.title} (${domainById[j.domain].name})`; sel.appendChild(o); });
+  });
+  const gc=$("#gapCurrent");
+  JOBS.forEach(j=>{ const o=document.createElement("option"); o.value=j.id; o.textContent=`${j.title} (${domainById[j.domain].name})`; gc.appendChild(o); });
+}
+function generatePath(){
+  const j=jobById[$("#pathTarget").value]; const time=$("#pathTime").value;
+  if(!j) return;
+  const specifics=[
+    `Learn the vocabulary and purpose of ${domainById[j.domain].name.toLowerCase()} — what problems it solves and where it fits.`,
+    `Get comfortable with the concepts behind ${j.reqSkills.map(id=>skillById[id]?.name).join(", ")}.`,
+    `Install and complete beginner tutorials in ${j.reqSoftware.map(id=>softById[id]?.name).join(", ")}.`,
+    `Combine ${j.reqSkills[0]?skillById[j.reqSkills[0]].name:"the core skill"} and ${j.reqSoftware[0]?softById[j.reqSoftware[0]].name:"the primary tool"} on a small self-directed project.`,
+    `Study how real ${j.title} work is reviewed and delivered in ${j.industry}.`,
+    `Identify where AI can assist ${j.title} work (${j.aiAssist[0]}) — and where verification is non-negotiable (${j.verify[0]}).`,
+    `Turn your strongest project into a documented case study: ${j.portfolio[0]}.`,
+    j.certs.length? `Consider ${j.certs.map(id=>CERTS.find(c=>c.id===id)?.name).join(" or ")} — as a complement to your portfolio, not a replacement.` : `No certification is required for this role — invest that time in a second portfolio project instead.`,
+    `Rehearse explaining your projects and decisions out loud — the "why," not just the "what."`,
+    `Set a recurring monthly check-in on new tools in ${domainById[j.domain].name} and re-verify which fundamentals still hold.`,
+  ];
+  const out=$("#pathOutput");
+  out.innerHTML=`
+    <div class="tick" style="padding:20px 22px; margin-bottom:18px;">
+      <div class="eyebrow" style="font-family:var(--font-mono); font-size:11px; color:var(--blue-deep); text-transform:uppercase;">Target: ${j.title}</div>
+      <h3 style="font-family:var(--font-display); margin:4px 0 4px; font-size:22px;">Your 10-step path</h3>
+      <p style="color:var(--ink-soft); font-size:13.5px; margin:0;">At ${time.toLowerCase()} of study, expect this path to take longer for later steps as project complexity increases. Portfolio quality, not calendar time, is what ultimately signals readiness.</p>
+    </div>
+    <div class="tick steps" style="padding:6px 22px;">
+      ${ROADMAP_TEMPLATE.map((r,i)=>`<div class="step"><div class="num">${String(i+1).padStart(2,"0")}</div><div><h4>${r.t}</h4><p>${specifics[i]}</p></div></div>`).join("")}
+    </div>
+  `;
+}
+$("#pathGenerateBtn").addEventListener("click",generatePath);
+
+// ---- SKILLS GAP ANALYZER ----
+function runGap(){
+  const targetJob=jobById[$("#gapTarget").value];
+  const currentId=$("#gapCurrent").value;
+  const currentJob=currentId?jobById[currentId]:null;
+  if(!targetJob) return;
+
+  const currentSkills=new Set(currentJob?[...currentJob.reqSkills,...currentJob.recSkills]:[]);
+  const currentSoftware=new Set(currentJob?[...currentJob.reqSoftware,...currentJob.recSoftware]:[]);
+
+  const missingRequiredSkills=targetJob.reqSkills.filter(s=>!currentSkills.has(s));
+  const missingRequiredSoftware=targetJob.reqSoftware.filter(s=>!currentSoftware.has(s));
+  const missingRecSkills=targetJob.recSkills.filter(s=>!currentSkills.has(s));
+  const missingRecSoftware=targetJob.recSoftware.filter(s=>!currentSoftware.has(s));
+  const missingCerts=targetJob.certs;
+  const haveSkills=targetJob.reqSkills.filter(s=>currentSkills.has(s));
+
+  const total=targetJob.reqSkills.length+targetJob.reqSoftware.length;
+  const have=haveSkills.length + targetJob.reqSoftware.filter(s=>currentSoftware.has(s)).length;
+  const pct=total? Math.round((have/total)*100) : 0;
+
+  const out=$("#gapOutput");
+  out.innerHTML=`
+    <div class="tick" style="padding:20px 22px; margin-bottom:20px;">
+      <div class="eyebrow" style="font-family:var(--font-mono); font-size:11px; color:var(--blue-deep); text-transform:uppercase;">
+        ${currentJob?currentJob.title:"Starting fresh"} → ${targetJob.title}
+      </div>
+      <div class="readiness">
+        <div class="num">${pct}%</div>
+        <div>
+          <div class="lbl">Educational Readiness Estimate</div>
+          <div class="bar"><span style="width:${pct}%;"></span></div>
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--ink-faint); margin:0;">This estimate reflects overlap in required skills and software only — it does not predict hiring outcomes.</p>
+    </div>
+    <div class="gap-cols">
+      <div class="gap-col p1"><h4>Priority 1 — must learn</h4><ul>${missingRequiredSkills.concat(missingRequiredSoftware.length?[]:[]).map(id=>`<li>${skillById[id]?.name||id}</li>`).join("")}${missingRequiredSoftware.map(id=>`<li>${softById[id]?.name||id} <span style="color:var(--ink-faint);">(software)</span></li>`).join("")||""}${!missingRequiredSkills.length&&!missingRequiredSoftware.length?"<li>No required gaps found</li>":""}</ul></div>
+      <div class="gap-col p2"><h4>Priority 2 — strongly recommended</h4><ul>${missingRecSkills.map(id=>`<li>${skillById[id]?.name||id}</li>`).join("")}${!missingRecSkills.length?"<li>None outstanding</li>":""}</ul></div>
+      <div class="gap-col p3"><h4>Priority 3 — career accelerator</h4><ul>${missingRecSoftware.map(id=>`<li>${softById[id]?.name||id}</li>`).join("")}${!missingRecSoftware.length?"<li>None outstanding</li>":""}</ul></div>
+      <div class="gap-col opt"><h4>Optional — specialization</h4><ul>${missingCerts.length?missingCerts.map(id=>`<li>${CERTS.find(c=>c.id===id)?.name||id}</li>`):"<li>No certification path required</li>"}</ul></div>
+    </div>
+  `;
+}
+$("#gapRunBtn").addEventListener("click",runGap);
+
+// ---- CROSSOVER ----
+function populateCrossoverSelect(){
+  const sel=$("#crossSkill"); sel.innerHTML="";
+  SKILLS.forEach(s=>{ const o=document.createElement("option"); o.value=s.id; o.textContent=s.name; sel.appendChild(o); });
+}
+function runCrossover(){
+  const skill=skillById[$("#crossSkill").value]; if(!skill) return;
+  const usingJobs=JOBS.filter(j=>j.reqSkills.includes(skill.id)||j.recSkills.includes(skill.id));
+  const industries=[...new Set(usingJobs.map(j=>j.industry))];
+  const domains=[...new Set(usingJobs.map(j=>j.domain))].map(id=>domainById[id]);
+  const out=$("#crossOutput");
+  out.innerHTML=`
+    <div class="tick" style="padding:20px 22px;">
+      <h3 style="font-family:var(--font-display); margin:0 0 14px;">${skill.name} →</h3>
+      <div class="twocol" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div>
+          <h4 style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--blue-deep);">Domains it reaches</h4>
+          <div class="meta">${domains.map(d=>`<span class="chip ${d.color}">${d.name}</span>`).join("")||"<span style='font-size:13px;color:var(--ink-faint);'>Not yet mapped to other domains</span>"}</div>
+        </div>
+        <div>
+          <h4 style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--blue-deep);">Industries</h4>
+          <div class="meta">${industries.map(i=>`<span class="chip">${i}</span>`).join("")}</div>
+        </div>
+      </div>
+      <h4 style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--blue-deep); margin-top:20px;">Jobs that use it</h4>
+      <div>${usingJobs.map(j=>`<button class="related-btn" data-job="${j.id}">${j.title}</button>`).join("")||"<span style='font-size:13px;color:var(--ink-faint);'>No jobs mapped yet</span>"}</div>
+      <p style="font-size:12px; color:var(--ink-faint); margin-top:14px;">A skill's reach across domains is often a stronger career asset than any single job title.</p>
+    </div>
+  `;
+  $$("#crossOutput .related-btn").forEach(b=> b.addEventListener("click",()=>openJobDetail(b.dataset.job)) );
+}
+$("#crossRunBtn").addEventListener("click",runCrossover);
+
+/* =====================================================================
+   GLOBAL SEARCH
+===================================================================== */
+function buildSearchIndex(){
+  const idx=[];
+  JOBS.forEach(j=>idx.push({kind:"Job",label:j.title,sub:j.industry,go:()=>openJobDetail(j.id)}));
+  SOFTWARE.forEach(s=>idx.push({kind:"Software",label:s.name,sub:s.category,go:()=>openSoftwareDetail(s.id)}));
+  SKILLS.forEach(s=>idx.push({kind:"Skill",label:s.name,sub:domainById[s.domain].name,go:()=>{showView("skills"); $("#skillDomainFilter").value=s.domain; renderSkillsTable();}}));
+  DOMAINS.forEach(d=>idx.push({kind:"Domain",label:d.name,sub:"Technology domain",go:()=>{showView("careers"); $("#careerDomainFilter").value=d.id; renderCareers();}}));
+  CERTS.forEach(c=>idx.push({kind:"Certification",label:c.name,sub:c.category,go:()=>showView("certs")}));
+  FORMATS.forEach(f=>idx.push({kind:"File format",label:f.name,sub:f.use,go:()=>showView("interop")}));
+  return idx;
+}
+let SEARCH_INDEX=[];
+function runSearch(q){
+  const box=$("#searchResults");
+  if(!q.trim()){ box.classList.remove("show"); box.innerHTML=""; return; }
+  const ql=q.toLowerCase();
+  const hits=SEARCH_INDEX.filter(i=>i.label.toLowerCase().includes(ql)).slice(0,8);
+  if(!hits.length){ box.innerHTML=`<div class="none">No matches for “${q}”. Try a job title, software name, skill or file extension.</div>`; }
+  else{
+    box.innerHTML=hits.map((h,i)=>`<div class="res" role="option" tabindex="0" data-i="${i}"><span class="k">${h.kind}</span><br>${h.label} <span style="color:var(--ink-faint); font-size:11.5px;">— ${h.sub}</span></div>`).join("");
+    $$("#searchResults .res").forEach((el,i)=>{
+      el.addEventListener("click",()=>{ hits[i].go(); box.classList.remove("show"); $("#globalSearch").value=""; });
+      el.addEventListener("keydown",e=>{ if(e.key==="Enter") el.click(); });
+    });
+  }
+  box.classList.add("show");
+}
+$("#globalSearch").addEventListener("input",e=>runSearch(e.target.value));
+document.addEventListener("click",e=>{ if(!e.target.closest(".search-wrap")) $("#searchResults").classList.remove("show"); });
+
+/* =====================================================================
+   NAV / VIEW ROUTING
+===================================================================== */
+function showView(id){
+  $$(".view").forEach(v=>v.classList.remove("active"));
+  $("#view-"+id).classList.add("active");
+  $$("nav.mainnav button").forEach(b=>{
+    if(b.dataset.view===id) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"instant" in window ? "instant":"auto"});
+}
+$$("[data-view]").forEach(el=> el.addEventListener("click",()=>showView(el.dataset.view)) );
+
+/* ---- theme / print ---- */
+$("#themeToggle").addEventListener("click",()=>{
+  document.documentElement.classList.toggle("dark");
+  $("#themeToggle").textContent = document.documentElement.classList.contains("dark") ? "◑" : "◐";
+});
+$("#printBtn").addEventListener("click",()=>window.print());
+
+/* =====================================================================
+   INIT
+===================================================================== */
+function init(){
+  domainOptionList($("#careerDomainFilter"));
+  domainOptionList($("#skillDomainFilter"));
+  domainOptionList($("#softDomainFilter"));
+  ["Entry","Intermediate","Senior"].forEach(l=>{ const o=document.createElement("option"); o.value=l; o.textContent=l; $("#careerLevelFilter").appendChild(o); });
+
+  renderDomains();
+  renderPriority();
+  renderLadder();
+  renderCareers();
+  renderSkillsTable();
+  renderSoftware();
+  renderCerts();
+  renderInterop();
+  populateJobSelects();
+  populateCrossoverSelect();
+  SEARCH_INDEX=buildSearchIndex();
+
+  $("#careerDomainFilter").addEventListener("change",renderCareers);
+  $("#careerLevelFilter").addEventListener("change",renderCareers);
+  $("#skillDomainFilter").addEventListener("change",renderSkillsTable);
+  $("#softDomainFilter").addEventListener("change",renderSoftware);
+  $("#softSearch").addEventListener("input",renderSoftware);
+
+  generatePath();
+}
+init();
+</script>
+</body>
+</html>
